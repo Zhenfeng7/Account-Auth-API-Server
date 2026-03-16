@@ -18,7 +18,8 @@ users = {
 
 def is_valid_user_id(user_id: str) -> bool:
     # 6 to 20 chars, half-width alphanumeric only
-    return bool(re.fullmatch(r"[A-Za-z0-9]{6,20}", user_id))
+    
+    return bool(re.fullmatch(r"[A-Za-z0-9-]{6,20}", user_id))
 
 
 def is_valid_password(password: str) -> bool:
@@ -268,11 +269,7 @@ def close_account():
     }), 200
 
 
-@app.route("/", methods=["GET"])
-def healthcheck():
-    return jsonify({
-        "message": "ok"
-    }), 200
+
 
 
 if __name__ == "__main__":
